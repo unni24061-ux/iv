@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Industrial Visit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--accent:#1e3a5f;--accent-ink:#fff;--soft:#eef2f7;--ok:#166534;--okbg:#e8f5ec;--warn:#92400e;--warnbg:#fdf3e1;--bad:#b91c1c;--badbg:#fdecec}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--ink:#e6edf3;--mute:#8b949e;--line:#272d36;--accent:#4f83c2;--accent-ink:#fff;--soft:#1d2430;--ok:#56c271;--okbg:#14291c;--warn:#e3a94b;--warnbg:#2c2210;--bad:#f0746f;--badbg:#2e1716;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.bar{background:var(--card);border-bottom:1px solid var(--line)}
+.bar>div{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:12px;color:var(--mute)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 72px}
+h1{font-size:19px;margin:0;font-weight:600;letter-spacing:-.01em}
+h2{font-size:12px;margin:22px 0 8px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.sub{color:var(--mute);font-size:13px}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--card);padding:0 13px;border-radius:8px;min-height:40px;font-weight:500;font-size:14px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.6}
+.flex{display:flex;gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}
+.stat{padding:13px 15px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat:nth-child(2n){border-right:0}
+.stat:nth-last-child(-n+2){border-bottom:0}
+.stat span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.stat b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.sbox{position:relative;flex:1 1 220px}
+.sbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+input[type=text],input[type=number],input[type=search],input[type=password],textarea,select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:42px}
+.sbox input{padding-left:36px}
+select{width:auto;flex:1 1 180px;padding-right:8px}
+textarea{padding:10px 12px;min-height:100px;resize:vertical}
+input:focus,textarea:focus,select:focus,.btn:focus-visible,.top:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.count{font-size:12px;color:var(--mute);margin:0 2px 6px}
+.list .row{border-bottom:1px solid var(--line)}
+.list .row:last-child{border-bottom:0}
+.list{overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 14px 6px}
+.top .t{flex:1;min-width:0}
+.n{font-weight:500}
+.m{color:var(--mute);font-size:13px}
+.top svg.chev{color:var(--mute);flex:none}
+.checks{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 14px 11px}
+.chip{display:flex;align-items:center;gap:8px;font-size:13px;min-height:30px;cursor:pointer;color:var(--ink)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0;flex:none}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.tag.ok{color:var(--ok);background:var(--okbg)}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.tag.bad{color:var(--bad);background:var(--badbg)}
+.back{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--accent);padding:4px 0;margin:0 0 10px -4px;font-weight:500}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card{padding:14px;margin-bottom:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--mute);margin-bottom:5px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.empty{text-align:center;color:var(--mute);padding:34px 12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+#toast.on{opacity:1}
+@media (max-width:480px){.lbl{display:none}.btn.ico{padding:0 11px}}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}.stat{border-bottom:0!important;border-right:1px solid var(--line)!important}.stat:last-child{border-right:0!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div id="bar"></div></div>
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+<script>
+(function(){
+var $app=document.getElementById('app'),$bar=document.getElementById('bar'),$toast=document.getElementById('toast');
+var students=[],settings={items:[]},view='list',sid=null,q='',flt='all',loaded=false,needLogin=false,tt;
+var TOKEN=sessionStorage.getItem('pw')||'';
+
+/* Lucide icons (ISC licence), inlined so the site has no icon dependency */
+var P={
+search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+sliders:'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+left:'<path d="m15 18-6-6 6-6"/>',
+right:'<path d="m9 18 6-6-6-6"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+rupee:'<path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>',
+ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+bus:'<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>'
+};
+function ic(n,sz,cls){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');['viewBox','0 0 24 24','width',sz||18,'height',sz||18,'fill','none','stroke','currentColor','stroke-width',2,'stroke-linecap','round','stroke-linejoin','round','aria-hidden','true'].forEach(function(v,i,a){if(i%2===0)s.setAttribute(v,a[i+1])});if(cls)s.setAttribute('class',cls);s.innerHTML=P[n];return s}
+
+function h(tag,p){var e=document.createElement(tag);p=p||{};for(var k in p){var v=p[k];if(k==='class')e.className=v;else if(k.indexOf('on')===0)e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(k==='checked')e.checked=!!v;else e.setAttribute(k,v)}
+for(var i=2;i<arguments.length;i++){var c=arguments[i];if(Array.isArray(c)){c.forEach(function(x){if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x))})}else if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c))}return e}
+function toast(m){$toast.textContent=m;$toast.className='on';clearTimeout(tt);tt=setTimeout(function(){$toast.className=''},2600)}
+function money(n){return '₹'+(Number(n)||0).toLocaleString('en-IN')}
+function items(){return settings.items||[]}
+function title(){return settings.title||'Industrial Visit'}
+function due(){return Number(settings.feeDue)||0}
+function checks(s){return s.checks||{}}
+function doneCount(s){var c=checks(s);return items().filter(function(i){return c[i.id]}).length}
+function feePending(s){return due()>0&&(Number(s.fee)||0)<due()}
+function isPending(s){return feePending(s)||doneCount(s)<items().length}
+function tag(kind,icon,text){return h('span',{class:'tag '+kind},ic(icon,13),text)}
+
+function api(m,p,b){return fetch('/api'+p,{method:m,headers:{'Content-Type':'application/json','X-Pass':TOKEN},body:b?JSON.stringify(b):undefined}).then(function(r){
+ if(r.status===401){needLogin=true;render(true);throw new Error('auth')}
+ if(!r.ok)throw new Error('fail');needLogin=false;return r.json()})}
+function load(){return api('GET','/data').then(function(d){students=d.students;settings=d.settings;loaded=true;render()}).catch(function(){})}
+function save(m,p,b){return api(m,p,b).then(load).catch(function(e){if(e.message!=='auth')toast('Could not save. Try again.')})}
+function patch(id,b){return save('PATCH','/students/'+id,b)}
+function putSettings(o){var cur={title:settings.title||'',feeDue:due(),items:items()};for(var k in o)cur[k]=o[k];return save('PUT','/settings',cur)}
+
+function route(){var m=location.hash.replace('#','');if(m==='add')view='add';else if(m==='settings')view='settings';else if(/^s-/.test(m)){view='student';sid=m.slice(2)}else view='list';render(true)}
+function go(x){location.hash=x}
+
+function topbar(){
+ $bar.textContent='';
+ var right=(!needLogin&&loaded)?h('div',{class:'flex'},
+  h('button',{class:'btn ico','aria-label':'Settings',onclick:function(){go('settings')}},ic('sliders',17),h('span',{class:'lbl'},'Settings')),
+  h('button',{class:'btn pri ico','aria-label':'Add students',onclick:function(){go('add')}},ic('plus',17),h('span',{class:'lbl'},'Add'))):null;
+ $bar.append(h('div',{class:'brand'},h('div',{class:'mark'},ic('bus',19)),h('div',{style:'min-width:0'},h('b',{},title()),h('span',{},'Student fees and checklist'))),right)
+}
+
+function render(force){
+ if(!force&&!needLogin){var a=document.activeElement;if(a&&$app.contains(a)&&(a.tagName==='TEXTAREA'||a.tagName==='SELECT'||(a.tagName==='INPUT'&&a.type!=='search'&&a.type!=='checkbox')))return}
+ var scroll=window.scrollY,ws=document.activeElement&&document.activeElement.type==='search';$app.textContent='';topbar();
+ if(needLogin){vLogin();return}
+ if(!loaded){$app.append(h('p',{class:'empty'},'Loading…'));return}
+ if(view==='add')vAdd();else if(view==='settings')vSettings();else if(view==='student')vStudent();else vList();
+ if(ws){var si=$app.querySelector('input[type=search]');if(si){si.focus();si.setSelectionRange(si.value.length,si.value.length)}}
+ if(!force)window.scrollTo(0,scroll)
+}
+
+function vLogin(){
+ var pw=h('input',{type:'password',placeholder:'Password','aria-label':'Password',autocomplete:'current-password'}),b=h('button',{class:'btn pri',style:'margin-top:10px;width:100%'},'Sign in');
+ function ok(){TOKEN=pw.value;sessionStorage.setItem('pw',TOKEN);load().then(function(){if(needLogin)toast('Incorrect password')})}
+ b.addEventListener('click',ok);pw.addEventListener('keydown',function(e){if(e.key==='Enter')ok()});
+ $app.append(h('div',{class:'panel card',style:'max-width:360px;margin:40px auto'},h('h1',{style:'margin-bottom:4px'},'Sign in'),h('p',{class:'sub',style:'margin:0 0 14px'},'Enter the access password.'),pw,b))
+}
+
+function vList(){
+ var total=0,pendFee=0,complete=0;
+ students.forEach(function(s){var f=Number(s.fee)||0;total+=f;if(due()>0)pendFee+=Math.max(0,due()-f);if(!isPending(s))complete++});
+ var st=h('div',{class:'panel stats'},
+  h('div',{class:'stat'},h('span',{},ic('rupee',14),'Total collected'),h('b',{},money(total))),
+  h('div',{class:'stat'},h('span',{},ic('users',14),'Students'),h('b',{},String(students.length))),
+  h('div',{class:'stat'},h('span',{},ic('ok',14),'Complete'),h('b',{},complete+' / '+students.length)),
+  h('div',{class:'stat'},h('span',{},ic('clock',14),due()>0?'Fee pending':'Incomplete'),h('b',{},due()>0?money(pendFee):String(students.length-complete))));
+ $app.append(st);
+
+ var search=h('input',{type:'search',placeholder:'Search by name or roll number',value:q,'aria-label':'Search students'});
+ var sel=h('select',{'aria-label':'Filter students'});
+ var opts=[['all','All students'],['any','Anything pending'],['done','Fully complete']];
+ if(due()>0)opts.push(['fee','Fee pending']);
+ items().forEach(function(i){opts.push(['i:'+i.id,i.label+' pending'])});
+ if(!opts.some(function(o){return o[0]===flt}))flt='all';
+ opts.forEach(function(o){var op=h('option',{value:o[0]},o[1]);if(o[0]===flt)op.selected=true;sel.append(op)});
+ var info=h('div',{class:'count'}),list=h('div',{class:'panel list'});
+ search.addEventListener('input',function(){q=search.value;fill()});
+ sel.addEventListener('change',function(){flt=sel.value;fill()});
+ $app.append(h('div',{class:'tools'},h('div',{class:'sbox'},ic('search',16),search),sel),info,list);
+
+ function match(s){
+  if(flt==='any')return isPending(s);if(flt==='done')return !isPending(s);if(flt==='fee')return feePending(s);
+  if(flt.indexOf('i:')===0)return !checks(s)[flt.slice(2)];return true}
+ function fill(){
+  list.textContent='';var t=q.trim().toLowerCase();
+  var rows=students.filter(function(s){return match(s)&&(!t||(s.name||'').toLowerCase().indexOf(t)>-1||(s.roll||'').toLowerCase().indexOf(t)>-1)});
+  info.textContent=rows.length+(rows.length===1?' student':' students');
+  if(!rows.length){list.append(h('div',{class:'empty'},students.length?'No students match.':'No students yet. Use Add to paste your class list.'));return}
+  rows.forEach(function(s){
+   var its=items(),pend=isPending(s);
+   var chk=h('div',{class:'checks'},its.map(function(i){
+    var cb=h('input',{type:'checkbox',checked:!!checks(s)[i.id]});
+    cb.addEventListener('change',function(){var o={};o[i.id]=cb.checked;patch(s.id,{checks:o})});
+    return h('label',{class:'chip'},cb,h('span',{},i.label))}));
+   list.append(h('div',{class:'row'},
+    h('button',{class:'top',onclick:function(){go('s-'+s.id)}},
+     h('div',{class:'t'},h('div',{class:'n'},s.name||'Unnamed'),h('div',{class:'m'},[s.roll?s.roll+'  ·  ':'',money(s.fee)+' paid'])),
+     pend?tag('warn','clock','Pending'):tag('ok','ok','Complete'),ic('right',16,'chev')),
+    its.length?chk:null))})
+ }
+ fill()
+}
+
+function vStudent(){
+ var s=students.find(function(x){return x.id===sid});
+ $app.append(h('button',{class:'back',onclick:function(){go('')}},ic('left',18),'Students'));
+ if(!s){$app.append(h('div',{class:'empty'},'Student not found.'));return}
+ var paid=Number(s.fee)||0,status;
+ if(due()>0)status=paid>=due()?tag('ok','ok','Fee paid'):paid>0?tag('warn','clock',money(due()-paid)+' due'):tag('bad','clock','Not paid');
+ $app.append(h('div',{class:'hd'},h('div',{},h('h1',{},s.name||'Unnamed'),h('div',{class:'sub'},s.roll?'Roll no. '+s.roll:'No roll number')),status));
+ var fee=h('input',{type:'number',inputmode:'numeric',min:'0',value:paid||'',placeholder:'0'});
+ fee.addEventListener('change',function(){patch(s.id,{fee:Math.max(0,Number(fee.value)||0)})});
+ $app.append(h('div',{class:'panel card'},h('div',{class:'field',style:due()>0?'':'margin:0'},h('label',{},'Fee paid (₹)'),fee),
+  due()>0?h('div',{class:'sub'},'Fee per student: '+money(due())):null));
+ var its=items();
+ $app.append(h('h2',{},'Checklist · '+doneCount(s)+' of '+its.length+' done'));
+ var card=h('div',{class:'panel card',style:'padding-top:5px;padding-bottom:5px'});
+ if(!its.length)card.append(h('div',{class:'sub',style:'padding:9px 0'},'No checklist items. Add some in Settings.'));
+ its.forEach(function(i){
+  var done=!!checks(s)[i.id];
+  var cb=h('input',{type:'checkbox',checked:done});
+  cb.addEventListener('change',function(){var o={};o[i.id]=cb.checked;patch(s.id,{checks:o})});
+  card.append(h('label',{class:'item'},h('span',{class:'chip'},cb,i.label),done?tag('ok','ok','Done'):tag('warn','clock','Pending')))});
+ $app.append(card);
+ var note=h('textarea',{placeholder:'Add a note',value:s.notes||''});
+ note.addEventListener('change',function(){patch(s.id,{notes:note.value})});
+ $app.append(h('h2',{},'Notes'),note);
+ var del=h('button',{class:'btn danger',style:'margin-top:20px'},ic('trash',16),'Delete student'),armed=false;
+ del.addEventListener('click',function(){if(!armed){armed=true;del.lastChild.textContent='Click again to confirm';return}save('DELETE','/students/'+s.id).then(function(){go('')})});
+ $app.append(del)
+}
+
+function vAdd(){
+ $app.append(h('button',{class:'back',onclick:function(){go('')}},ic('left',18),'Students'),h('h1',{style:'margin-bottom:4px'},'Add students'),
+  h('p',{class:'sub',style:'margin:0 0 12px'},'One student per line. A roll number can follow a comma, for example: Anu Nair, 12'));
+ var ta=h('textarea',{placeholder:'Anu Nair, 12\nRahul K, 13',style:'min-height:200px'}),btn=h('button',{class:'btn pri',style:'margin-top:10px'},ic('plus',16),'Add to list');
+ btn.addEventListener('click',function(){
+  var lines=ta.value.split('\n').map(function(l){return l.trim()}).filter(Boolean).map(function(l){var p=l.split(',');return {name:p[0].trim(),roll:(p[1]||'').trim()}});
+  if(!lines.length){toast('Enter at least one name');return}
+  btn.disabled=true;
+  save('POST','/students',{lines:lines}).then(function(){go('')})});
+ $app.append(ta,btn)
+}
+
+function vSettings(){
+ $app.append(h('button',{class:'back',onclick:function(){go('')}},ic('left',18),'Students'),h('h1',{style:'margin-bottom:12px'},'Settings'));
+ var t=h('input',{type:'text',value:settings.title||'',placeholder:'e.g. Industrial Visit 2026'});
+ t.addEventListener('change',function(){putSettings({title:t.value.trim()})});
+ var f=h('input',{type:'number',inputmode:'numeric',min:'0',value:due()||'',placeholder:'Optional'});
+ f.addEventListener('change',function(){putSettings({feeDue:Math.max(0,Number(f.value)||0)})});
+ $app.append(h('div',{class:'panel card'},h('div',{class:'field'},h('label',{},'Visit title'),t),h('div',{class:'field',style:'margin:0'},h('label',{},'Fee per student (₹). Used to show pending fees.'),f)));
+ $app.append(h('h2',{},'Checklist items'));
+ var card=h('div',{class:'panel card',style:'padding-top:5px'});
+ items().forEach(function(i){card.append(h('div',{class:'item'},h('span',{},i.label),
+  h('button',{class:'btn danger','aria-label':'Remove '+i.label,onclick:function(){putSettings({items:items().filter(function(x){return x.id!==i.id})})}},ic('trash',16))))});
+ var ni=h('input',{type:'text',placeholder:'New item, e.g. Lunch paid'}),add=h('button',{class:'btn pri'},ic('plus',16),'Add');
+ add.addEventListener('click',function(){var v=ni.value.trim();if(!v)return;putSettings({items:items().concat([{id:'i'+Date.now().toString(36),label:v}])})});
+ card.append(h('div',{class:'flex',style:'margin-top:12px'},ni,add));
+ $app.append(card,h('p',{class:'sub'},'Removing an item hides it. Saved ticks for it are kept.'))
+}
+
+window.addEventListener('hashchange',route);
+setInterval(function(){if(!document.hidden&&!needLogin&&TOKEN)load()},8000);
+route();
+if(TOKEN)load();else{needLogin=true;render(true)}
+})();
+</script>
+</body>
+</html>

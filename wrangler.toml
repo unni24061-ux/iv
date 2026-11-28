@@ -1,0 +1,12 @@
+name = "industrial-visit"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "visit-db"
+database_id = "PASTE_YOUR_DATABASE_ID_HERE"
