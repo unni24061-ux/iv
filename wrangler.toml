@@ -9,4 +9,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "visit-db"
-database_id = "PASTE_YOUR_DATABASE_ID_HERE"
+database_id = "aa6437ac-1156-423b-8dae-6235dacb3708"
